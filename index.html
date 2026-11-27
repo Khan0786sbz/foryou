@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ek Chhota Sa Surprise Tumhare Liye ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti for celebration bursts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Tone.js for subtle joyful chimes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Poppins for clean readability & Caveat for handwritten emotional touch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for cute icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Fonts & Base Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #f3e8ff 50%, #fef9c3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #3b2d42;
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Soft Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 45px -10px rgba(219, 39, 119, 0.15), 0 8px 20px -6px rgba(147, 51, 234, 0.1);
+        }
+
+        /* Floating Animation for Background Decorations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: floatSlow 5s ease-in-out 1.5s infinite;
+        }
+
+        /* Gentle Pulse Glow for Primary CTA */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.5); }
+            50% { box-shadow: 0 0 0 12px rgba(236, 72, 153, 0); }
+        }
+
+        .btn-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        /* Smooth Screen Transitions */
+        .fade-in-up {
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Coupon Card Styling & Claim Stamp Effect */
+        .coupon-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coupon-card:hover:not(.claimed) {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .coupon-card.claimed {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border-color: #f472b6;
+        }
+
+        @keyframes stampPop {
+            0% { transform: scale(2.5) rotate(-25deg); opacity: 0; }
+            70% { transform: scale(0.95) rotate(-12deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+        }
+
+        .claimed-stamp {
+            animation: stampPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Floating Hearts Burst on Button Click */
+        @keyframes flyHeart {
+            0% {
+                transform: translateY(0) scale(0.6);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-140px) translateX(var(--tx, 0px)) scale(1.4) rotate(var(--rot, 15deg));
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 1.75rem;
+            animation: flyHeart 1.3s ease-out forwards;
+        }
+
+        /* Shake animation for empty input validation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-6px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900 relative">
+
+    <!-- Decorative Background Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-10 left-6 text-4xl opacity-40 animate-float">🌸</div>
+        <div class="absolute top-24 right-8 text-3xl opacity-40 animate-float-delayed">✨</div>
+        <div class="absolute bottom-20 left-10 text-4xl opacity-35 animate-float-delayed">💖</div>
+        <div class="absolute bottom-12 right-6 text-4xl opacity-40 animate-float">🦋</div>
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        <div class="absolute top-1/3 -right-24 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        <div class="absolute -bottom-24 left-1/4 w-72 h-72 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-lg mx-auto px-4 py-8 sm:py-12 min-h-screen flex flex-col justify-center">
+
+        <!-- ==================== SCREEN 1: WELCOME / NAME INPUT ==================== -->
+        <section id="welcome-screen" class="glass-card rounded-3xl p-7 sm:p-10 text-center fade-in-up">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-pink-100 to-amber-100 border-2 border-pink-200 shadow-inner mb-5 animate-float">
+                <span class="text-4xl">🎁</span>
+            </div>
+
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-semibold tracking-wide uppercase mb-3">
+                Sirf Tumhare Liye Special ✨
+            </span>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-800 leading-snug mb-2">
+                Oye! Ek Chhota Sa Surprise Hai... 🤫
+            </h1>
+
+            <p class="text-gray-600 text-sm sm:text-base mb-7 leading-relaxed">
+                Tumhare bhai <span class="font-bold text-pink-600">Samsad Khan</span> ne tumhare chehre par ek badi si muskaan laane ke liye kuch khaas banaya hai!
+            </p>
+
+            <!-- Name Input Form -->
+            <form id="name-form" class="space-y-4">
+                <div class="text-left">
+                    <label for="sister-name" class="block text-sm font-semibold text-gray-700 mb-1.5 ml-1">
+                        Pehle apna pyara sa naam likho 👇
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="sister-name" 
+                            placeholder="Apna pyara sa naam likho..." 
+                            autocomplete="off"
+                            maxlength="25"
+                            class="w-full px-5 py-4 rounded-2xl bg-white/90 border-2 border-pink-200 focus:border-pink-500 focus:ring-4 focus:ring-pink-100 outline-none text-gray-800 font-semibold text-base sm:text-lg placeholder:text-gray-400 placeholder:font-normal transition-all"
+                        >
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xl">👑</span>
+                    </div>
+                    <!-- Custom inline error message (no alert used!) -->
+                    <p id="error-msg" class="hidden text-pink-600 text-xs font-medium mt-2 ml-1 flex items-center gap-1">
+                        <span>🙈</span> Arre! Bina naam likhe surprise kaise khulega? Pehle naam likho!
+                    </p>
+                </div>
+
+                <button 
+                    id="reveal-btn"
+                    type="submit" 
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-600 hover:via-rose-600 hover:to-amber-600 text-white font-bold text-lg shadow-lg transform active:scale-95 transition-all btn-glow flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>Surprise Dekho</span>
+                    <span class="text-xl">✨</span>
+                </button>
+            </form>
+
+            <p class="text-xs text-gray-400 mt-6">
+                100% Khushi & Muskaan Guaranteed 💖
+            </p>
+            <div class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/70 border border-pink-200/80 text-xs font-semibold text-pink-700 shadow-sm">
+                <span>A Special Surprise Created by</span>
+                <span class="font-extrabold text-purple-700">Samsad Khan</span>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: CELEBRATION & SURPRISE REVEAL ==================== -->
+        <section id="surprise-screen" class="hidden space-y-6 pb-8">
+
+            <!-- Header Celebration Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 text-center fade-in-up relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-400 via-purple-400 to-amber-400"></div>
+                
+                <div class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-3 shadow-sm">
+                    🏆 Duniya Ki Sabse Best Behan Award
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-800 leading-tight">
+                    Happy Smile Day, <br>
+                    <span id="display-name-hero" class="bg-gradient-to-r from-pink-600 via-purple-600 to-amber-600 bg-clip-text text-transparent text-3xl sm:text-4xl">Behna</span>! 🎉
+                </h1>
+
+                <p class="font-handwriting text-2xl sm:text-3xl text-pink-600 mt-2">
+                    "Tu meri sabse pyari dost aur jaan hai ❤️"
+                </p>
+
+                <p class="text-xs sm:text-sm font-semibold text-purple-700 bg-purple-50/90 border border-purple-200/70 rounded-full px-4 py-1.5 inline-block mt-2.5">
+                    From your brother, <span class="font-extrabold text-pink-600">Samsad Khan</span> ❤️
+                </p>
+
+                <!-- Dynamic Shayari & Sibling Banter Box -->
+                <div id="message-box" class="mt-5 p-5 rounded-2xl bg-gradient-to-br from-pink-50 via-purple-50 to-amber-50 border border-pink-200/80 shadow-inner transition-all duration-300">
+                    <p id="shayari-text" class="text-gray-700 text-sm sm:text-base leading-relaxed font-medium">
+                        <!-- Populated via JS -->
+                    </p>
+                </div>
+
+                <!-- Action Buttons: Next Message & Send Heart -->
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                    <button 
+                        id="next-msg-btn" 
+                        type="button"
+                        class="flex-1 min-w-[170px] py-3 px-4 rounded-xl bg-white hover:bg-pink-50 text-pink-600 border-2 border-pink-200 font-semibold text-sm shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span>Ek Aur Pyara Message</span>
+                        <span>💌</span>
+                    </button>
+
+                    <button 
+                        id="heart-btn" 
+                        type="button"
+                        class="py-3 px-5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold text-sm shadow-md active:scale-90 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                        <span>Dil Bhejo</span>
+                        <span>❤️</span>
+                        <span id="heart-count" class="ml-1 px-2 py-0.5 text-xs bg-white/25 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive "Khushi Ke Cards" / Brother Vouchers -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7 fade-in-up" style="animation-delay: 0.15s;">
+                <div class="text-center mb-5">
+                    <span class="text-2xl">🎟️</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mt-1">
+                        Khushi Ke Special Coupons
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                        Apni pasand ke coupons par tap karke <span class="font-semibold text-pink-600">"Claim"</span> karo!
+                    </p>
+                </div>
+
+                <!-- Coupons Grid -->
+                <div id="coupons-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Coupons will be rendered dynamically with sister's name -->
+                </div>
+            </div>
+
+            <!-- Screenshot & Share Prompt Card -->
+            <div class="glass-card rounded-3xl p-6 text-center bg-gradient-to-r from-amber-50/90 via-pink-50/90 to-purple-50/90 border-2 border-amber-200/80 fade-in-up" style="animation-delay: 0.3s;">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3 shadow-sm">
+                    📸
+                </div>
+                <h3 class="text-lg font-bold text-gray-800">
+                    Ab Jaldi Se Ek Kaam Karo!
+                </h3>
+                <p class="text-sm text-gray-600 mt-1.5 leading-relaxed">
+                    Iska <span class="font-bold text-pink-600">screenshot leke apne bhai Samsad Khan ko bhejo</span> aur apni treat bina kisi deri ke claim karo! 😎🍫
+                </p>
+
+                <div class="mt-4 flex flex-col sm:flex-row gap-2.5 justify-center">
+                    <button 
+                        id="celebrate-more-btn" 
+                        type="button"
+                        class="py-2.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-sm shadow-sm active:scale-95 transition-all cursor-pointer"
+                    >
+                        🎊 Aur Confetti Udao!
+                    </button>
+                    <button 
+                        id="reset-btn" 
+                        type="button"
+                        class="py-2.5 px-4 rounded-xl bg-white/80 hover:bg-white text-gray-600 border border-gray-200 font-medium text-xs transition-all cursor-pointer"
+                    >
+                        🔄 Wapas Jaayein
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sweet Footer -->
+            <footer class="text-center text-xs text-gray-600 pt-1 space-y-1">
+                <p class="font-semibold text-pink-700">Made with ❤️ by <span class="font-extrabold text-purple-700">Samsad Khan</span></p>
+                <p class="text-[11px] text-gray-500">Infinite pyaar & thodi si nok-jhok ke saath ✨</p>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification for Claimed Coupon -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div class="bg-gray-900/90 backdrop-blur-md text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 whitespace-nowrap border border-white/10">
+            <span id="toast-icon">🎉</span>
+            <span id="toast-text">Coupon Claim Ho Gaya!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==================== APPLICATION STATE & DATA ====================
+        let sisterName = "";
+        let currentMessageIndex = 0;
+        let heartCounter = 0;
+        let audioInitialized = false;
+        let synth = null;
+
+        // Dynamic Hinglish Messages & Shayaris template function
+        function getMessages(name) {
+            return [
+                `Duniya ki sabse best behan <span class="font-bold text-pink-600">${name}</span>! Chahe hum kitna bhi lad lein, remote ke peeche jhagad lein, par sach toh ye hai ki tera bhai <span class="font-bold text-purple-600">Samsad Khan</span> tujhe apni jaan se bhi zyada pyaar karta hai ❤️`,
+                `Phoolon ka taaron ka sabka kehna hai, ek hazaaron mein meri <span class="font-bold text-purple-600">${name}</span> behna hai! Hamesha aise hi hasti aur muskurati reh, teri khushi mein hi tere bhai ki khushi hai ✨🌸`,
+                `Oye <span class="font-bold text-rose-600">${name}</span>, thodi si nautanki aur thodi si pagal zaroor hai tu, par <span class="font-bold text-pink-600">Samsad Khan</span> ke har mushkil waqt mein uska sabse bada sahara bhi tu hi hai! Love you behna 🤗💖`,
+                `Bhagwan ne jab sabko pyari behan baanti, toh sabse best wali mere hisse mein daal di — meri pyari <span class="font-bold text-amber-600">${name}</span>! Tu hai toh ghar mein raunak hai 👑✨`,
+                `Aaj koi khaas din nahi hai, bas <span class="font-bold text-purple-600">Samsad Khan</span> ko yaad aaya ki uski behan <span class="font-bold text-pink-600">${name}</span> duniya ki sabse khoobsurat aur best insaan hai. Ye chhota sa surprise sirf teri pyari si smile ke liye! 😊💫`
+            ];
+        }
+
+        // Interactive Brother Vouchers / Coupons
+        const couponTemplates = [
+            {
+                id: 1,
+                emoji: "🤝",
+                title: "Aaj se teri sari baat manunga 🤝",
+                subtitle: "100% guarantee — bina kisi nakhre ke!",
+                colorClass: "from-pink-100 to-rose-50 border-pink-200"
+            },
+            {
+                id: 2,
+                emoji: "😉",
+                title: "Ek bahen hone ke nate tu meri setting kara bahen 😉",
+                subtitle: "Apni best friend ya kisi acchi ladki se baat aage badha!",
+                colorClass: "from-purple-100 to-indigo-50 border-purple-200"
+            },
+            {
+                id: 3,
+                emoji: "💍",
+                title: "Tu apni nand se meri shadi karayegi 💍",
+                subtitle: "Rishta pakka samjho, bas ab teri zimmedari hai!",
+                colorClass: "from-rose-100 to-orange-50 border-rose-200"
+            },
+            {
+                id: 4,
+                emoji: "👑",
+                title: "Tera hukm sar aankho pe 👑",
+                subtitle: "Jo tu bole wo final — Samsad Khan ka pakka wada!",
+                colorClass: "from-amber-100 to-yellow-50 border-amber-200"
+            }
+        ];
+
+        // ==================== SOUND EFFECTS (TONE.JS) ====================
+        function initAudio() {
+            if (!audioInitialized && typeof Tone !== 'undefined') {
+                try {
+                    Tone.start();
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.02, decay: 0.2, sustain: 0.1, release: 0.8 }
+                    }).toDestination();
+                    synth.volume.value = -8;
+                    audioInitialized = true;
+                } catch (e) {
+                    console.warn("Audio init skipped:", e);
+                }
+            }
+        }
+
+        function playCelebrationChime() {
+            try {
+                initAudio();
+                if (!synth) return;
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "8n", now);
+                synth.triggerAttackRelease("E5", "8n", now + 0.1);
+                synth.triggerAttackRelease("G5", "8n", now + 0.2);
+                synth.triggerAttackRelease("C6", "4n", now + 0.32);
+            } catch (e) {
+                console.warn("Celebration audio skipped:", e);
+            }
+        }
+
+        function playPopSound() {
+            try {
+                initAudio();
+                if (!synth) return;
+                synth.triggerAttackRelease("G5", "16n", Tone.now());
+            } catch (e) {
+                console.warn("Pop audio skipped:", e);
+            }
+        }
+
+        function playClaimSound() {
+            try {
+                initAudio();
+                if (!synth) return;
+                const now = Tone.now();
+                synth.triggerAttackRelease("E5", "16n", now);
+                synth.triggerAttackRelease("B5", "8n", now + 0.08);
+            } catch (e) {
+                console.warn("Claim audio skipped:", e);
+            }
+        }
+
+        // ==================== CONFETTI & VISUAL EFFECTS ====================
+        function triggerConfettiBurst() {
+            try {
+                if (typeof confetti === 'undefined') return;
+                
+                // Center burst
+                confetti({
+                    particleCount: 80,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#ec4899', '#a855f7', '#f59e0b', '#fb7185', '#34d399']
+                });
+
+                // Side cannons after short delay
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 45,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0, y: 0.65 },
+                        colors: ['#f472b6', '#c084fc', '#fbbf24']
+                    });
+                    confetti({
+                        particleCount: 45,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1, y: 0.65 },
+                        colors: ['#f472b6', '#c084fc', '#fbbf24']
+                    });
+                }, 250);
+            } catch (e) {
+                console.warn("Confetti skipped:", e);
+            }
+        }
+
+        function spawnFloatingHeart(x, y) {
+            const hearts = ['❤️', '💖', '💕', '💗', '🌸', '✨'];
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            // Randomize horizontal drift and rotation
+            const tx = (Math.random() - 0.5) * 120;
+            const rot = (Math.random() - 0.5) * 50;
+            heart.style.setProperty('--tx', `${tx}px`);
+            heart.style.setProperty('--rot', `${rot}deg`);
+            
+            heart.style.left = `${x - 14}px`;
+            heart.style.top = `${y - 14}px`;
+            
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1300);
+        }
+
+        let toastTimeout;
+        function showToast(message, icon = "🎉") {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-text').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // ==================== RENDERING LOGIC ====================
+        function renderCoupons(name) {
+            const container = document.getElementById('coupons-container');
+            container.innerHTML = '';
+
+            couponTemplates.forEach((coupon) => {
+                const card = document.createElement('div');
+                card.className = `coupon-card rounded-2xl p-4 bg-gradient-to-br ${coupon.colorClass} border-2 cursor-pointer select-none flex flex-col justify-between shadow-sm`;
+                card.dataset.claimed = "false";
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <span class="text-3xl">${coupon.emoji}</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 text-gray-600 border border-gray-200/60">
+                                For ${escapeHTML(name)}
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-sm sm:text-base leading-snug">
+                            ${coupon.title}
+                        </h3>
+                        <p class="text-xs text-gray-600 mt-1">
+                            ${coupon.subtitle}
+                        </p>
+                    </div>
+
+                    <div class="mt-4 pt-2.5 border-t border-dashed border-gray-300/80 flex items-center justify-between">
+                        <span class="status-label text-xs font-bold text-pink-600 flex items-center gap-1">
+                            Tap karke Claim karo 👉
+                        </span>
+                        <span class="badge-icon text-sm">🎁</span>
+                    </div>
+                `;
+
+                card.addEventListener('click', (e) => {
+                    if (card.dataset.claimed === "true") {
+                        showToast(`Ye coupon pehle hi claim ho gaya hai, ${name}! 😄`, "✨");
+                        return;
+                    }
+
+                    card.dataset.claimed = "true";
+                    card.classList.add('claimed');
+                    playClaimSound();
+
+                    // Mini confetti at click position
+                    try {
+                        if (typeof confetti !== 'undefined') {
+                            confetti({
+                                particleCount: 30,
+                                spread: 50,
+                                origin: {
+                                    x: e.clientX / window.innerWidth,
+                                    y: e.clientY / window.innerHeight
+                                }
+                            });
+                        }
+                    } catch (err) {
+                        console.warn("Coupon confetti skipped:", err);
+                    }
+
+                    // Update visual status to Claimed
+                    const statusLabel = card.querySelector('.status-label');
+                    const badgeIcon = card.querySelector('.badge-icon');
+                    
+                    statusLabel.innerHTML = `<div class="flex flex-col gap-1"><span class="inline-block px-2.5 py-0.5 rounded-md bg-pink-600 text-white text-xs font-extrabold tracking-wide claimed-stamp">CLAIMED BY ${escapeHTML(name.toUpperCase())} ✅</span><span class="text-[10px] font-bold text-purple-700">✔ Approved by Samsad Khan</span></div>`;
+                    badgeIcon.textContent = "🥳";
+
+                    showToast(`Yay! "${coupon.title}" claim ho gaya!`, coupon.emoji);
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        // ==================== HELPER & SCREEN TRANSITION LOGIC ====================
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function updateMessageDisplay(name) {
+            const messages = getMessages(name);
+            const shayariEl = document.getElementById('shayari-text');
+            const messageBox = document.getElementById('message-box');
+
+            if (!shayariEl) return;
+
+            // Smooth subtle fade transition
+            if (messageBox) {
+                messageBox.style.opacity = '0.4';
+                messageBox.style.transform = 'scale(0.98)';
+            }
+
+            setTimeout(() => {
+                shayariEl.innerHTML = messages[currentMessageIndex % messages.length];
+                if (messageBox) {
+                    messageBox.style.opacity = '1';
+                    messageBox.style.transform = 'scale(1)';
+                }
+            }, 150);
+        }
+
+        function openSurpriseScreen() {
+            const nameInput = document.getElementById('sister-name');
+            const errorMsg = document.getElementById('error-msg');
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const surpriseScreen = document.getElementById('surprise-screen');
+            const displayNameHero = document.getElementById('display-name-hero');
+
+            const rawName = nameInput ? nameInput.value.trim() : "";
+
+            // Inline validation if name is empty (no window.alert)
+            if (!rawName) {
+                if (errorMsg) errorMsg.classList.remove('hidden');
+                if (nameInput) {
+                    nameInput.classList.remove('animate-shake');
+                    void nameInput.offsetWidth; // trigger reflow to restart animation
+                    nameInput.classList.add('animate-shake', 'border-pink-500');
+                    nameInput.focus();
+                }
+                return;
+            }
+
+            // Hide error if previously shown
+            if (errorMsg) errorMsg.classList.add('hidden');
+            if (nameInput) nameInput.classList.remove('border-pink-500', 'animate-shake');
+
+            // Format name nicely (capitalize first letter)
+            sisterName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+            currentMessageIndex = 0;
+
+            // Populate Screen 2 content
+            if (displayNameHero) {
+                displayNameHero.textContent = sisterName;
+            }
+            updateMessageDisplay(sisterName);
+            renderCoupons(sisterName);
+
+            // Switch screens reliably
+            if (welcomeScreen) welcomeScreen.classList.add('hidden');
+            if (surpriseScreen) {
+                surpriseScreen.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Optional celebration effects (wrapped in try-catch so they never block UI)
+            playCelebrationChime();
+            triggerConfettiBurst();
+        }
+
+        // ==================== EVENT LISTENERS INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            const nameForm = document.getElementById('name-form');
+            const nameInput = document.getElementById('sister-name');
+            const errorMsg = document.getElementById('error-msg');
+            const nextMsgBtn = document.getElementById('next-msg-btn');
+            const heartBtn = document.getElementById('heart-btn');
+            const heartCountEl = document.getElementById('heart-count');
+            const celebrateMoreBtn = document.getElementById('celebrate-more-btn');
+            const resetBtn = document.getElementById('reset-btn');
+
+            // Form submit handles both button click & Enter key cleanly
+            if (nameForm) {
+                nameForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    openSurpriseScreen();
+                });
+            }
+
+            // Hide validation error as user starts typing
+            if (nameInput) {
+                nameInput.addEventListener('input', () => {
+                    if (nameInput.value.trim().length > 0) {
+                        if (errorMsg) errorMsg.classList.add('hidden');
+                        nameInput.classList.remove('border-pink-500', 'animate-shake');
+                    }
+                });
+            }
+
+            // Rotate Hinglish messages/shayari
+            if (nextMsgBtn) {
+                nextMsgBtn.addEventListener('click', () => {
+                    currentMessageIndex++;
+                    updateMessageDisplay(sisterName || "Behna");
+                    playPopSound();
+                });
+            }
+
+            // Floating hearts counter button
+            if (heartBtn) {
+                heartBtn.addEventListener('click', (e) => {
+                    heartCounter++;
+                    if (heartCountEl) heartCountEl.textContent = heartCounter;
+                    playPopSound();
+
+                    const rect = heartBtn.getBoundingClientRect();
+                    const centerX = e.clientX || (rect.left + rect.width / 2);
+                    const centerY = e.clientY || rect.top;
+
+                    for (let i = 0; i < 4; i++) {
+                        setTimeout(() => spawnFloatingHeart(centerX, centerY), i * 80);
+                    }
+                });
+            }
+
+            // Extra confetti trigger
+            if (celebrateMoreBtn) {
+                celebrateMoreBtn.addEventListener('click', () => {
+                    playCelebrationChime();
+                    triggerConfettiBurst();
+                });
+            }
+
+            // Go back ("Wapas Jaayein") to Screen 1
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    const welcomeScreen = document.getElementById('welcome-screen');
+                    const surpriseScreen = document.getElementById('surprise-screen');
+
+                    if (surpriseScreen) surpriseScreen.classList.add('hidden');
+                    if (welcomeScreen) welcomeScreen.classList.remove('hidden');
+                    if (nameInput) {
+                        nameInput.value = '';
+                        nameInput.focus();
+                    }
+                    heartCounter = 0;
+                    if (heartCountEl) heartCountEl.textContent = '0';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
